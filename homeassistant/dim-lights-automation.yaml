@@ -1,0 +1,20 @@
+# Optional. Dims the TV strip five minutes after the TV turns on, but leaves it alone
+# while the ambilight is running it. Copy the condition into any automation that touches the strip.
+alias: TV on, dim the lights
+triggers:
+  - trigger: state
+    entity_id: media_player.lg_tv
+    to: "on"
+    for: "00:05:00"
+conditions:
+  - condition: state
+    entity_id: input_boolean.tv_ambilight
+    state: "off"
+actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.tv_strip
+    data:
+      brightness_pct: 15
+      transition: 5
+mode: single

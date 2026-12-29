@@ -1,0 +1,23 @@
+<!doctype html><meta charset=utf-8><title>TV test</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#000;cursor:none}svg{position:fixed;left:0;top:0;width:100vw;height:100vh}</style>
+<svg id=s viewBox="0 0 3840 2160" preserveAspectRatio=none></svg><script>
+var R='#f00',G='#0f0',B='#00f',W='#fff',c=function(a){return a.map(function(k,i){return[i*960,0,960,2160,k]})};
+var P=[['Position','#3c3c3c',[[0,1140,921,1020,R],[0,0,921,1140,G],[921,0,999,518,'#f0f'],[1920,0,999,518,'#ff0'],[2919,0,921,1140,B],[2919,1140,921,1020,R]]],
+['Markers',B,[[0,800,921,680,R],[1580,0,680,518,R],[2919,800,921,680,R]]],
+['White',W,[]],
+['Red  Green  Blue  White',W,c([R,G,B,W])],
+['Yellow  Orange  Cyan  Magenta',W,c(['#ff0','#ff7800','#0ff','#f0f'])],
+['Skin  Wood  Sky  Grass',W,c(['#e0ac8c','#8c5a32','#78afe6','#5a8c3c'])],
+['Warm  Neutral  Cool  Grey',W,c(['#ffeccd','#f5f5f5','#d7e8ff','#808080'])],
+['Grey 15  35  60  100',W,c(['#262626','#595959','#999',W])]];
+var n=(parseInt(location.hash.slice(1))||1)-1,t=25;
+function r(x,y,w,h,f,q){return'<rect x='+x+' y='+y+' width='+w+' height='+h+' fill="'+f+'" rx='+(q||0)+' />'}
+function draw(){var p=P[n],o=r(0,0,3840,2160,p[1]);p[2].forEach(function(a){o+=r.apply(0,a)});
+if(n<2)[0,1].forEach(function(i){[0,1].forEach(function(j){o+=r(i*3640,j*2146,200,14,W)+r(i*3826,j*1960,14,200,W)})});
+o+=r(1267,778,1306,648,'#121212',60)+'<g text-anchor=middle font-family=sans-serif font-weight=bold fill=#fff><text x=1920 y=1130 font-size=330>'+(n+1)+'</text><text x=1920 y=1255 font-size=80 fill=#d2d2d2>'+p[0]+'</text><text x=1920 y=1370 font-size=70 fill=#888>'+(t>21?'wait':'photo now  '+t)+'</text></g>';
+document.getElementById('s').innerHTML=o}
+function go(d){n=(n+d+8)%8;t=25;draw()}
+draw();setInterval(function(){t--;t<1?go(1):draw()},1000);
+onkeydown=function(e){e.keyCode==39?go(1):e.keyCode==37?go(-1):full()};onclick=full;
+function full(){var d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}
+</script>

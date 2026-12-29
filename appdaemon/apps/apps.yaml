@@ -1,0 +1,16 @@
+# Add this block to the apps.yaml AppDaemon already has. Do not overwrite that file.
+tv_ambilight:
+  module: tv_ambilight
+  class: TvAmbilight
+  tv: media_player.lg_tv          # your TV
+  light: light.tv_strip           # your LIFX strip
+  switch: input_boolean.tv_ambilight
+  brightness: input_number.tv_ambilight_brightness
+  lifx_ip: 192.168.1.50           # the strip's address; reserve it in your router
+  lifx_mac: "d0:73:d5:00:00:01"   # the strip's MAC address, from your router
+  interval: 0.6                   # seconds between pictures
+  reverse: false                  # true if left and right are swapped
+  # Calibration. See guides/calibration.md.
+  # white: 7500                   # kelvin
+  # top_shift: 0.10               # strip sits this far right along the top, in screen heights
+  # mix: [0.55, 1.0, 0.6]         # share of red, green and blue to ask for

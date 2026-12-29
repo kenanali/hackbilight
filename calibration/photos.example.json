@@ -1,0 +1,4 @@
+{
+  "white": {"file": "photos/white.jpg", "pattern": 3, "corners": [[300, 380], [1760, 380], [1760, 1210], [300, 1210]]},
+  "rgb": {"file": "photos/rgb.jpg", "pattern": 4, "corners": [[300, 380], [1760, 380], [1760, 1210], [300, 1210]]}
+}

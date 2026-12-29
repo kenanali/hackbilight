@@ -1,0 +1,6 @@
+# A plain dashboard card with the switch and the brightness slider.
+type: entities
+title: TV Ambilight
+entities:
+  - entity: input_boolean.tv_ambilight
+  - entity: input_number.tv_ambilight_brightness

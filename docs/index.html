@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TV Ambilight for LG, LIFX and Home Assistant</title>
+<meta name="description" content="A LIFX strip behind an LG TV follows the colors on screen, using Home Assistant. No camera, no HDMI box, no hacked TV.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23e8743b'/><rect x='6' y='9' width='20' height='13' rx='1' fill='%23131211'/></svg>">
+<style>
+*{box-sizing:border-box}
+:root{--wall:#1b1918;--ink:#f3eee8;--dim:#b8afa6;--line:#3b3633;--hot:#ff9a62}
+body{margin:0;overflow-x:clip;background:var(--wall);color:var(--ink);font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--hot);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:24px}
+header{position:relative;z-index:1;padding-top:56px;text-align:center}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.05;letter-spacing:-.03em;margin:0 0 16px;font-weight:650}
+.lead{color:var(--dim);max-width:34em;margin:0 auto;text-wrap:balance;font-size:clamp(17px,1.6vw,20px)}
+.room{position:relative;overflow-x:clip;padding:clamp(56px,10vw,130px) 0 clamp(28px,4vw,48px)}
+.set{position:relative;width:min(66vw,760px);aspect-ratio:16/9;margin:0 auto}
+#glow{position:absolute;left:-35%;top:-50%;width:170%;height:200%;filter:blur(18px);-webkit-mask:linear-gradient(transparent,#000 22%,#000 72%,transparent 92%);mask:linear-gradient(transparent,#000 22%,#000 72%,transparent 92%);transition:opacity .5s;pointer-events:none}
+#tv{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000;border:3px solid #060606;border-radius:4px}
+.controls{position:relative;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 24px}
+button{font:inherit;font-size:15px;color:var(--ink);background:#262321;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 16px;cursor:pointer}
+button:hover{border-color:var(--dim)}
+.scene[aria-pressed=true]{background:var(--ink);color:#1b1918;border-color:var(--ink)}
+#power{font-weight:600}
+#power[aria-checked=true]{background:var(--hot);border-color:var(--hot);color:#1b1918}
+.note{text-align:center;color:var(--dim);font-size:15px;margin:18px auto 0;padding:0 24px;max-width:44em;text-wrap:balance}
+section{position:relative;padding-top:72px}
+h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;line-height:1.15;margin:0 0 24px}
+ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:4px 32px;padding:18px 0;border-bottom:1px solid var(--line)}
+li span{color:var(--dim);text-wrap:pretty}
+.cta{display:inline-block;background:var(--ink);color:#1b1918;text-decoration:none;font-weight:600;border-radius:8px;padding:12px 22px;margin-top:28px}
+.cta:hover{background:#fff}
+footer{color:var(--dim);font-size:14px;padding-block:72px 48px}
+@media(max-width:640px){li{grid-template-columns:1fr}.set{width:70vw}header{padding-top:40px}section{padding-top:56px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<h1>TV Ambilight</h1>
+<p class="lead">A LIFX strip behind an LG TV follows the colors on screen. No camera, no HDMI box, no hacked TV.</p>
+</header>
+<main>
+<div class="room"><div class="set"><canvas id="glow" width="340" height="225" aria-hidden="true"></canvas><canvas id="tv" width="640" height="360" role="img" aria-label="A simulated TV showing a moving scene, with matching light on the wall behind it"></canvas></div></div>
+<div class="controls">
+<button id="power" role="switch" aria-checked="true">Ambilight on</button>
+<button class="scene" aria-pressed="true">Sunset</button>
+<button class="scene" aria-pressed="false">Reef</button>
+<button class="scene" aria-pressed="false">City at night</button>
+<button class="scene" aria-pressed="false">Widescreen film</button>
+</div>
+<p class="note">This is a simulation. It reads the edges of the picture the way the real script does, 24 zones at a time, about every 0.6 seconds.</p>
+
+<section class="wrap">
+<h2>How it works</h2>
+<ol>
+<li><b>Ask the TV for a picture</b><span>Home Assistant is already paired with the TV, so it can use the TV’s own screenshot command.</span></li>
+<li><b>Read the edges</b><span>The script trims any black bars, then averages the color up the left side, across the top and down the right side.</span></li>
+<li><b>Light the wall</b><span>All 24 colors go to the strip in one message over the home network. Bright scenes glow at full strength and dark ones dim.</span></li>
+<li><b>Put it all back</b><span>When the TV goes off, the strip returns to the way it was.</span></li>
+</ol>
+</section>
+
+<section class="wrap">
+<h2>What you need</h2>
+<ol>
+<li><b>An LG webOS TV</b><span>Tested on a G5 OLED.</span></li>
+<li><b>A LIFX multizone strip</b><span>Tested on a 24-zone LIFX Z, mounted around three sides of the TV.</span></li>
+<li><b>Home Assistant with AppDaemon</b><span>AppDaemon runs one Python script. The code includes the script, setup steps and calibration tools.</span></li>
+</ol>
+<a class="cta" href="https://github.com/kenanali/tv-ambilight">Get the code on GitHub</a>
+</section>
+</main>
+<footer class="wrap">Not affiliated with Philips, LG, LIFX or Home Assistant. Ambilight is a Philips trademark.</footer>
+<script>
+const $=id=>document.getElementById(id),tv=$('tv'),x=tv.getContext('2d'),glow=$('glow'),g=glow.getContext('2d');
+const small=document.createElement('canvas');small.width=160;small.height=90;const s=small.getContext('2d',{willReadFrequently:true});
+const W=640,H=360,N=24,A=16/9,TAU=Math.PI*2;let scene=0,on=true;
+const rnd=i=>{const v=Math.sin(i*127.1)*43758.5453;return v-Math.floor(v)};
+const fill=(c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};
+const grad=(y0,y1,...c)=>{const q=x.createLinearGradient(0,y0,0,y1);c.forEach((k,i)=>q.addColorStop(i/(c.length-1),k));return q};
+const blob=(a,b,r,c)=>{const q=x.createRadialGradient(a,b,0,a,b,r);q.addColorStop(0,c);q.addColorStop(1,c.replace(/[^,]+\)$/,'0)'));x.fillStyle=q;x.fillRect(a-r,b-r,2*r,2*r)};
+const hills=(base,amp,f,o,c)=>{x.fillStyle=c;x.beginPath();x.moveTo(0,H);for(let i=0;i<=W;i+=8)x.lineTo(i,base+Math.sin(i*f+o)*amp+Math.sin(i*f*2.3+o*1.7)*amp*.4);x.lineTo(W,H);x.fill()};
+const scenes=[
+t=>{fill(grad(0,250,'#3a2a78','#c2417c','#ff8a3c','#ffd27a'),0,0,W,H);const p=W*(.5+.38*Math.sin(t*.22));blob(p,205,230,'rgba(255,214,120,.85)');x.fillStyle='#fff0c4';x.beginPath();x.arc(p,205,26,0,TAU);x.fill();hills(240,18,.012,t*.1,'#6b2b5e');hills(285,22,.009,2+t*.18,'#33183f')},
+t=>{fill(grad(0,H,'#27d3e6','#0b7fc4','#06306f'),0,0,W,H);for(let i=0;i<5;i++)blob(W*(i/4)+40*Math.sin(t*.4+i),0,150,'rgba(190,255,250,.35)');blob(60,330,190,'rgba(255,70,120,.9)');blob(600,320,200,'rgba(255,150,40,.85)');hills(325,12,.03,1,'#0a2348');for(let i=0;i<14;i++){const a=((rnd(i)*W+t*(22+rnd(i+9)*30))%(W+60))-30,b=70+rnd(i+30)*200+8*Math.sin(t+i);x.fillStyle=i%3?'#ffd23f':'#ff6b4a';x.beginPath();x.ellipse(a,b,11,5,0,0,TAU);x.moveTo(a-9,b);x.lineTo(a-18,b-6);x.lineTo(a-18,b+6);x.fill()}},
+t=>{fill(grad(0,H,'#05060f','#141033'),0,0,W,H);for(let i=0;i<16;i++){const h=110+rnd(i)*170,a=i*41;fill('#0c0d1c',a,H-h,37,h);for(let j=0;j<h/18-1;j++)for(let k=0;k<3;k++)if(rnd(i*50+j*3+k)>.55)fill(rnd(i+j+k)>.5?'#ffcf7d':'#7fb4ff',a+6+k*10,H-h+8+j*18,5,8)}const p=.5+.5*Math.sin(t*.9);blob(30,160,190,`rgba(255,30,140,${.35+.5*p})`);blob(610,140,200,`rgba(0,200,255,${.85-.5*p})`);blob(W*(.5+.4*Math.sin(t*.35)),20,120,'rgba(130,70,255,.6)')},
+t=>{fill(grad(48,H-48,'#9cc9e8','#e9dcc0','#d08a45'),0,0,W,H);const p=W*(.5+.4*Math.sin(t*.18));blob(p,120,170,'rgba(255,248,220,.9)');hills(215,24,.008,t*.08,'#c27a3a');hills(262,18,.011,3+t*.14,'#8a4a22');fill('#000',0,0,W,46);fill('#000',0,H-46,W,46)}];
+// Same steps as the script: trim bars, average each edge area as light adds up, then set brightness.
+function edges(){
+ s.drawImage(tv,0,0,160,90);const d=s.getImageData(0,0,160,90).data;
+ const dark=y=>{for(let i=0;i<160;i++){const k=(y*160+i)*4;if(d[k]*.299+d[k+1]*.587+d[k+2]*.114>18)return false}return true};
+ let top=0,bot=0;while(top<14&&dark(top))top++;while(bot<14&&dark(89-bot))bot++;if(top)top++;if(bot)bot++;
+ const h=90-top-bot,dx=28,dy=Math.floor(h*.18),T=2+A,out=[];
+ for(let i=0;i<N;i++){const m=(i+.5)/N*T,q=T/N/2;let b;
+  if(m<1)b=[0,(1-m-q)*h,dx,(1-m+q)*h];else if(m<1+A){const c=(m-1)/A;b=[(c-q/A)*160,0,(c+q/A)*160,dy]}else{const c=m-1-A;b=[160-dx,(c-q)*h,160,(c+q)*h]}
+  const x0=Math.max(0,b[0]|0),y0=Math.max(0,b[1]|0),x1=Math.min(160,Math.max(x0+1,Math.round(b[2]))),y1=Math.min(h,Math.max(y0+1,Math.round(b[3])));
+  let r=0,e=0,l=0,n=0;for(let yy=y0;yy<y1;yy++)for(let xx=x0;xx<x1;xx++){const k=((yy+top)*160+xx)*4;r+=d[k]**2;e+=d[k+1]**2;l+=d[k+2]**2;n++}
+  const c=[r,e,l].map(v=>Math.sqrt(v/n)),v=Math.max(...c)/255,z=(.1+.9*Math.min(1,v/.6)**.7)/Math.max(v,.004);out.push(c.map(k=>Math.min(255,k*z)))}
+ return out}
+let from=null,to=null,when=0;
+function light(now){
+ g.globalCompositeOperation='source-over';g.clearRect(0,0,340,225);if(!to)return;
+ const f=Math.min(1,(now-when)/390),bw=200,bh=112.5,ox=70,oy=56.25;g.globalCompositeOperation='lighter';
+ to.forEach((c,i)=>{const k=c.map((v,j)=>Math.round(from[i][j]+(v-from[i][j])*f)),m=(i+.5)/N*(2+A);
+  const px=m<1?ox:m<1+A?ox+(m-1)/A*bw:ox+bw,py=m<1?oy+(1-m)*bh:m<1+A?oy:oy+(m-1-A)*bh;
+  const q=g.createRadialGradient(px,py,0,px,py,54);q.addColorStop(0,`rgba(${k},.27)`);q.addColorStop(.45,`rgba(${k},.1)`);q.addColorStop(1,`rgba(${k},0)`);g.fillStyle=q;g.fillRect(px-54,py-54,108,108)})}
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+function sample(now){const n=edges();from=to||n;to=n;when=now}
+function frame(now){
+ scenes[scene](still.matches?2:now/1000);
+ if(!to||now-when>600)sample(now);light(now);
+ if(!still.matches)requestAnimationFrame(frame)}
+function redraw(){if(still.matches){to=null;frame(performance.now())}else when=0}
+still.addEventListener('change',()=>{if(!still.matches)requestAnimationFrame(frame)});
+const buttons=[...document.querySelectorAll('.scene')];
+buttons.forEach((b,i)=>b.onclick=()=>{scene=i;buttons.forEach(o=>o.setAttribute('aria-pressed',o===b));redraw()});
+$('power').onclick=e=>{on=!on;e.target.setAttribute('aria-checked',on);e.target.textContent='Ambilight '+(on?'on':'off');glow.style.opacity=on?1:0};
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+# Photos show your home, so they stay on your computer.
+calibration/photos/
+calibration/photos.json
+calibration/patterns/
