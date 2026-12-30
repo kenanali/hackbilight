@@ -1,11 +1,11 @@
 # Add this block to the apps.yaml AppDaemon already has. Do not overwrite that file.
-tv_ambilight:
-  module: tv_ambilight
-  class: TvAmbilight
+hackbilight:
+  module: hackbilight
+  class: Hackbilight
   tv: media_player.lg_tv          # your TV
   light: light.tv_strip           # your LIFX strip
-  switch: input_boolean.tv_ambilight
-  brightness: input_number.tv_ambilight_brightness
+  switch: input_boolean.hackbilight
+  brightness: input_number.hackbilight_brightness
   lifx_ip: 192.168.1.50           # the strip's address; reserve it in your router
   lifx_mac: "d0:73:d5:00:00:01"   # the strip's MAC address, from your router
   interval: 0.6                   # seconds between pictures

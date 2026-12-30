@@ -18,7 +18,7 @@ from scipy.optimize import least_squares
 from make_patterns import pattern
 from measure import HERE, PHOTOS, at, load
 
-APP = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "appdaemon", "apps", "tv_ambilight.py")
+APP = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "appdaemon", "apps", "hackbilight.py")
 spec = importlib.util.spec_from_file_location("app_at_photo_time", APP)
 app = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(app)

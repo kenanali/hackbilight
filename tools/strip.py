@@ -10,7 +10,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "appdaemon", "apps"))
-import tv_ambilight as app
+import hackbilight as app
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--ip", required=True, help="the strip's address, from the LIFX app or your router")

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TV Ambilight for LG, LIFX and Home Assistant</title>
+<title>Hackbilight for LG, LIFX and Home Assistant</title>
 <meta name="description" content="A LIFX strip behind an LG TV follows the colors on screen, using Home Assistant. No camera, no HDMI box, no hacked TV.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23e8743b'/><rect x='6' y='9' width='20' height='13' rx='1' fill='%23131211'/></svg>">
 <style>
@@ -40,13 +40,13 @@ footer{color:var(--dim);font-size:14px;padding-block:72px 48px}
 </head>
 <body>
 <header class="wrap">
-<h1>TV Ambilight</h1>
+<h1>Hackbilight</h1>
 <p class="lead">A LIFX strip behind an LG TV follows the colors on screen. No camera, no HDMI box, no hacked TV.</p>
 </header>
 <main>
 <div class="room"><div class="set"><canvas id="glow" width="340" height="225" aria-hidden="true"></canvas><canvas id="tv" width="640" height="360" role="img" aria-label="A simulated TV showing a moving scene, with matching light on the wall behind it"></canvas></div></div>
 <div class="controls">
-<button id="power" role="switch" aria-checked="true">Ambilight on</button>
+<button id="power" role="switch" aria-checked="true">Hackbilight on</button>
 <button class="scene" aria-pressed="true">Sunset</button>
 <button class="scene" aria-pressed="false">Reef</button>
 <button class="scene" aria-pressed="false">City at night</button>
@@ -67,11 +67,11 @@ footer{color:var(--dim);font-size:14px;padding-block:72px 48px}
 <section class="wrap">
 <h2>What you need</h2>
 <ol>
-<li><b>An LG webOS TV</b><span>Tested on a G5 OLED.</span></li>
-<li><b>A LIFX multizone strip</b><span>Tested on a 24-zone LIFX Z, mounted around three sides of the TV.</span></li>
+<li><b>An LG webOS TV</b><span>Paired with Home Assistant’s built-in LG integration.</span></li>
+<li><b>A LIFX multizone strip</b><span>Tested with 24 zones, mounted around three sides of the TV.</span></li>
 <li><b>Home Assistant with AppDaemon</b><span>AppDaemon runs one Python script. The code includes the script, setup steps and calibration tools.</span></li>
 </ol>
-<a class="cta" href="https://github.com/kenanali/tv-ambilight">Get the code on GitHub</a>
+<a class="cta" href="https://github.com/kenanali/hackbilight">Get the code on GitHub</a>
 </section>
 </main>
 <footer class="wrap">Not affiliated with Philips, LG, LIFX or Home Assistant. Ambilight is a Philips trademark.</footer>
@@ -118,7 +118,7 @@ function redraw(){if(still.matches){to=null;frame(performance.now())}else when=0
 still.addEventListener('change',()=>{if(!still.matches)requestAnimationFrame(frame)});
 const buttons=[...document.querySelectorAll('.scene')];
 buttons.forEach((b,i)=>b.onclick=()=>{scene=i;buttons.forEach(o=>o.setAttribute('aria-pressed',o===b));redraw()});
-$('power').onclick=e=>{on=!on;e.target.setAttribute('aria-checked',on);e.target.textContent='Ambilight '+(on?'on':'off');glow.style.opacity=on?1:0};
+$('power').onclick=e=>{on=!on;e.target.setAttribute('aria-checked',on);e.target.textContent='Hackbilight '+(on?'on':'off');glow.style.opacity=on?1:0};
 requestAnimationFrame(frame);
 </script>
 </body>

@@ -16,6 +16,6 @@ Kept so nobody repeats a dead end.
 
 - **Reading "now playing" from a streaming box.** It describes what is playing, not the colors on screen.
 - **A color boost.** It turned a 4% tint into 24%, so white scenes lit the wall yellow.
-- **Test images over AirPlay.** Opening the iPhone camera ends the AirPlay picture. The TV's own web browser worked.
+- **Test images over AirPlay.** Opening the phone's camera ends the AirPlay picture. The TV's own web browser worked.
 - **Blurring neighboring zones together.** Narrow blocks of color disappeared.
 - **Fitting position and color in one go.** The first calibration solver put the strip in places that contradicted the photos.

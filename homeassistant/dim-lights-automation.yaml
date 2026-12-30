@@ -1,5 +1,5 @@
 # Optional. Dims the TV strip five minutes after the TV turns on, but leaves it alone
-# while the ambilight is running it. Copy the condition into any automation that touches the strip.
+# while Hackbilight is running it. Copy the condition into any automation that touches the strip.
 alias: TV on, dim the lights
 triggers:
   - trigger: state
@@ -8,7 +8,7 @@ triggers:
     for: "00:05:00"
 conditions:
   - condition: state
-    entity_id: input_boolean.tv_ambilight
+    entity_id: input_boolean.hackbilight
     state: "off"
 actions:
   - action: light.turn_on

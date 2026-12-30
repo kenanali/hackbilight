@@ -1,6 +1,6 @@
 import sys,threading,socket,struct,time,io
 import os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','appdaemon','apps'))
-import tv_ambilight as t
+import hackbilight as t
 from PIL import Image
 MAC="d0:73:d5:00:00:01"
 # geometry
@@ -37,7 +37,7 @@ s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); s.settimeout(1); addr=srv.get
 assert len(t.read_zones(s,addr,MAC))==32
 h=[t.to_hsbk(x,.6) for x in t.edge_colours(img,32)]; s.sendto(t.zones_packet(MAC,h,0),addr); time.sleep(.1); assert t.read_zones(s,addr,MAC)==h
 # whole app with a fake Home Assistant
-class Fake(t.TvAmbilight):
+class Fake(t.Hackbilight):
     def __init__(self,st):
         self.st=st; self.q=[]; self.logs=[]; self.args=dict(tv="tv",light="l",switch="sw",brightness="b",lifx_mac=MAC,lifx_ip="127.0.0.1"); self.pic=img; self.calls=[]
     def get_state(self,e,**k): return self.st[e]

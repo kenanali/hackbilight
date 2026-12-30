@@ -28,7 +28,7 @@ Your eyes may be enough. If yellow looks orange on pattern 5, lower the first nu
 
 ## 2. Take photos
 
-Leave `top_shift` and `mix` at their defaults, and leave the ambilight on. After dark is best.
+Leave `top_shift` and `mix` at their defaults, and leave Hackbilight on. After dark is best.
 
 - Stand centered, with the whole TV and about a foot of wall in the shot. Stay on that spot.
 - Lock the camera's exposure on pattern 3. Turn flash and night mode off.
@@ -55,7 +55,7 @@ python3 fit_strip.py    # the strip's offset, and how strong each hue is
 - **Offset along the top** goes into `top_shift` in `apps.yaml`.
 - **Light on the wall per hue** compares each hue with the strip's own white. For a good yellow, red and green should be about equal. If red is much stronger, lower the first number in `mix`.
 
-## Example: the original setup
+## Example
 
 | Finding | Setting |
 |---|---|

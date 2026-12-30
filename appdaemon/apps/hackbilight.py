@@ -1,4 +1,4 @@
-"""TV Ambilight: LG screenshot -> edge colours -> LIFX Z zones. No camera, no TV hack.
+"""Hackbilight: LG screenshot -> edge colours -> LIFX Z zones. No camera, no TV hack.
 
 Uses Home Assistant's existing LG pairing (webostv.command) to grab a small still
 about once a second, then fades each LIFX zone to the colour nearest to it.
@@ -28,7 +28,7 @@ SOURCE = 0x414D4249  # any number; it marks our own LIFX messages
 WHITE = 7500  # kelvin
 TOP_SHIFT = 0.0  # how far right the strip sits along the top, in screen heights
 MIX = (1.0, 1.0, 1.0)  # share of red, green and blue to ask for; lower one that drowns the others
-SAVED = "/tmp/tv_ambilight_before.json"  # look before the ambilight took over
+SAVED = "/tmp/hackbilight_before.json"  # look before Hackbilight took over
 OFF_STATES = (None, "off", "unavailable", "unknown", "standby")
 
 
@@ -161,7 +161,7 @@ def read_zones(sock, addr, mac, tries=4):
 
 
 # ---------- AppDaemon app ----------
-class TvAmbilight(Hass):
+class Hackbilight(Hass):
     def initialize(self):
         global WHITE, TOP_SHIFT, MIX
         WHITE = int(self.args.get("white", WHITE))
@@ -187,7 +187,7 @@ class TvAmbilight(Hass):
         self.listen_state(self.on_change, self.tv)
         self.listen_state(self.on_change, self.switch)
         self.listen_state(self.on_light, self.light)
-        self.listen_event(self.on_test, "tv_ambilight_test")
+        self.listen_event(self.on_test, "hackbilight_test")
         found = read_zones(self.sock, self.addr, self.mac)
         self.zones = len(found) if found else 0
         self.log(f"Ready. Strip zones: {self.zones or 'no answer yet'}; TV is {self.get_state(self.tv)}")
@@ -256,7 +256,7 @@ class TvAmbilight(Hass):
             os.remove(SAVED)
 
     def recall(self):
-        """After a crash mid-show the strip still wears ambilight colours; use the noted look instead."""
+        """After a crash mid-show the strip still wears Hackbilight colours; use the noted look instead."""
         try:
             with open(SAVED) as f:
                 note = json.load(f)
@@ -281,7 +281,7 @@ class TvAmbilight(Hass):
     def grab(self):
         reply = self.call_service(
             "webostv/command", entity_id=self.tv, command="tv/executeOneShot",
-            payload={"path": "/tmp/ambilight.jpg", "method": "DISPLAY", "format": "JPG",
+            payload={"path": "/tmp/hackbilight.jpg", "method": "DISPLAY", "format": "JPG",
                      "width": 960, "height": 540},
             return_response=True)
         uri = find_uri(reply)
@@ -337,7 +337,7 @@ class TvAmbilight(Hass):
         if self.running:
             self.timer = self.run_in(self.tick, max(0.1, wait - (time.time() - began)))
 
-    # Fire the event tv_ambilight_test to check direction: red left, green top, blue right.
+    # Fire the event hackbilight_test to check direction: red left, green top, blue right.
     def on_test(self, event_name, data, **kwargs):
         before = read_zones(self.sock, self.addr, self.mac)
         if not before:

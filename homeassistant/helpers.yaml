@@ -1,11 +1,11 @@
 # The two helpers. Make them in Settings > Devices & Services > Helpers, or paste this into configuration.yaml.
 input_boolean:
-  tv_ambilight:
-    name: TV Ambilight
+  hackbilight:
+    name: Hackbilight
     icon: mdi:television-ambient-light
 input_number:
-  tv_ambilight_brightness:
-    name: TV Ambilight Brightness
+  hackbilight_brightness:
+    name: Hackbilight Brightness
     icon: mdi:brightness-6
     min: 5
     max: 100

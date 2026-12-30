@@ -1,4 +1,4 @@
-"""Small remote control for the ambilight, through Home Assistant's own API.
+"""Small remote control for Hackbilight, through Home Assistant's own API.
 
 Needs HA_URL, HA_TOKEN, TV_ENTITY and LIGHT_ENTITY in the environment (see .env.example).
     python3 tools/ha.py status
@@ -14,7 +14,7 @@ import urllib.request
 
 TV = os.environ.get("TV_ENTITY", "media_player.lg_tv")
 LIGHT = os.environ.get("LIGHT_ENTITY", "light.tv_strip")
-SWITCH = "input_boolean.tv_ambilight"
+SWITCH = "input_boolean.hackbilight"
 
 
 def call(path, body=None):
@@ -33,11 +33,11 @@ ap.add_argument("--start", type=int, default=1, help="first pattern, 1 to 8")
 ap.add_argument("--minutes", type=float, default=4, help="how long to keep the screensaver away")
 a = ap.parse_args()
 if a.what == "status":
-    for e in (TV, SWITCH, "input_number.tv_ambilight_brightness", LIGHT):
+    for e in (TV, SWITCH, "input_number.hackbilight_brightness", LIGHT):
         print(f"{e}: {call('/api/states/' + e)['state']}")
 elif a.what in ("on", "off"):
     call(f"/api/services/input_boolean/turn_{a.what}", {"entity_id": SWITCH})
-    print("TV Ambilight", a.what)
+    print("Hackbilight", a.what)
 else:
     # The changing ?r= makes the TV reload the page instead of returning to the old tab.
     page = f"{os.environ.get('HA_URL', '').rstrip('/')}/local/tvtest.html?r={int(time.time())}#{a.start}"

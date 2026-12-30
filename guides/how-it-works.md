@@ -10,14 +10,14 @@ About every 0.6 seconds, while the TV and the switch are both on:
 4. **Turn each color into a light setting.** See below.
 5. **Send every color in one message**, straight to the strip and not through LIFX's cloud. The strip fades to them in about 0.4 seconds.
 
-All of this is in [`tv_ambilight.py`](../appdaemon/apps/tv_ambilight.py).
+All of this is in [`hackbilight.py`](../appdaemon/apps/hackbilight.py).
 
 ## How a color is chosen (`to_hsbk`)
 
 | Step | What it does | Why |
 |---|---|---|
 | Ignore faint tints | Anything under 6% color strength becomes plain white | A barely tinted wall used to come out yellow |
-| Rebalance (`mix`) | Asks for less of the colors that drown the others | On the original wall, red and blue drowned out green, so yellow looked orange |
+| Rebalance (`mix`) | Asks for less of the colors that drown the others | On the test wall, red and blue drowned out green, so yellow looked orange |
 | Brightness curve | Full brightness once an area reaches 60% on screen. Black gives 10% | Bright scenes at 100%, dark ones dim gently |
 | White point (`white`) | 7500 K, slightly cool | Closer to the test TV's own white |
 | Keep the old hue on white | White has no hue, so the previous one is kept | Otherwise the fade swings through yellow and green |
@@ -27,7 +27,7 @@ All of this is in [`tv_ambilight.py`](../appdaemon/apps/tv_ambilight.py).
 - **Start:** it notes the strip's colors and whether it was on, saves that to a small file, then switches the strip on.
 - **Stop:** the earlier colors come back. If the strip was off before, it goes off again.
 - **After a crash:** the note is still there, so the real earlier look comes back.
-- **Strip switched off by hand:** the ambilight pauses until the strip is switched on again.
+- **Strip switched off by hand:** Hackbilight pauses until the strip is switched on again.
 - **No picture:** it keeps trying, waiting longer each time, up to a minute.
 
 ## Facts that are easy to get wrong
@@ -39,4 +39,4 @@ All of this is in [`tv_ambilight.py`](../appdaemon/apps/tv_ambilight.py).
 
 ## Load
 
-On the test system, AppDaemon used about 1.6% of the processor and 2% of the memory. Each picture took about 0.35 seconds.
+Light. Each picture takes about a third of a second.
