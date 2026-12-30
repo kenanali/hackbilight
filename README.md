@@ -68,4 +68,8 @@ python3 tests/test_hackbilight.py    # must print ALL PASS
 
 The tests use a pretend strip and a pretend Home Assistant, so no hardware is needed. For the tools in `tools/`, copy `.env.example` to `.env` and fill it in.
 
+## License
+
+[MIT](LICENSE). Use it, change it and share it, as long as you keep the copyright notice.
+
 Not affiliated with Philips, LG, LIFX or Home Assistant. Ambilight is a Philips trademark.
